@@ -1,4 +1,10 @@
 import Link from "next/link"; // 👈 Importar Link
+import { useRouter } from "next/navigation";
+
+const handleLogin = () => {
+  const router = useRouter();
+  router.push("/login");
+};
 
 export default function Navbar() {
   return (
@@ -40,12 +46,19 @@ export default function Navbar() {
               <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></span>
             </button>
           </Link>
+          <Link href="/login">
+            <button 
+              className="bg-purple-900 text-white px-4 py-1 rounded-md hover:bg-purple-500 transition"
+              aria-label="Carrito de compras"
+            >
+              {/* Icono de Carrito */}
+              <span className="material-symbols-outlined">
+                person
+              </span>
 
-          {/* Botón de Perfil o Login (opcional, dejamos el original si no se usa) */}
-          <button className="bg-purple-900 text-white px-4 py-1 rounded-md hover:bg-purple-500 transition">
-            {/* Aquí puedes poner el icono de usuario o "Login" */}
-            <span className="material-symbols-outlined">person</span>
-          </button>
+            </button>
+          </Link>
+
         </div>
       </div>
     </nav>
