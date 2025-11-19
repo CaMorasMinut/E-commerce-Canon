@@ -143,9 +143,9 @@ export default function Login() {
 
           {/* Separador que divide el formulario de los botones */}
           <div className="flex items-center my-6">
-            <hr className="flex-grow border-gray-300" />
+            <hr className="grow border-gray-300" />
             <span className="mx-4 text-gray-500">o</span>
-            <hr className="flex-grow border-gray-300" />
+            <hr className="grow border-gray-300" />
           </div>
 
           {/* Botón de Google brandeado */}

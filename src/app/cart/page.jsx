@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams, useRouter } from "next/navigation";
 
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
@@ -7,7 +8,7 @@ const TAX_RATE = 0.15;
 
 export default function ShoppingCartPage() {
   const { cartItems, updateQuantity, removeItem } = useCart();
-
+  const router = useRouter();
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -19,6 +20,16 @@ export default function ShoppingCartPage() {
   if (cartItems.length === 0) {
     return (
       <main className="min-h-screen bg-gray-50 py-10 px-6">
+        <button
+              onClick={() =>
+                typeof window !== "undefined" && window.history.length > 1
+                  ? router.back()
+                  : router.push("/home")
+              }
+              className="px-4 py-2 mb-4 cursor-pointer rounded-md border border-gray-300 hover:bg-gray-100"
+            >
+              Volver
+            </button>
         <div className="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow">
           <h2 className="text-3xl font-bold text-gray-800 mb-4">
             Tu Carrito de Compras
@@ -40,7 +51,18 @@ export default function ShoppingCartPage() {
   return (
     <main className="min-h-screen py-10 px-4 md:px-16 bg-gray-50">
       <div className="max-w-7xl mx-auto">
+        <button
+              onClick={() =>
+                typeof window !== "undefined" && window.history.length > 1
+                  ? router.back()
+                  : router.push("/home")
+              }
+              className="px-4 py-2 mb-4 cursor-pointer rounded-md border border-gray-300 hover:bg-gray-100"
+            >
+              Volver
+            </button>
         <h2 className="text-3xl font-bold text-gray-800 mb-8">
+          
           Tu Carrito de Compras
         </h2>
 

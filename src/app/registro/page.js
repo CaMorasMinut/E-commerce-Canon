@@ -32,14 +32,34 @@ export default function Register() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: form.username, password: form.password }),
       });
+      // Si la respuesta no viene como JSON, leer el texto para diagnóstico
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        const text = await res.text();
+        console.error('[Register] Esperaba JSON, recibí:', res.status, text);
+        setError(`Error del servidor (${res.status}). Revisa la consola.`);
+        return;
+      }
 
-      const data = await res.json();
+      // Intentar parsear JSON con fallback para capturar errores de parseo
+      const cloned = res.clone();
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        const text = await cloned.text();
+        console.error('[Register] Error al parsear JSON:', parseErr, 'response:', text);
+        setError('Respuesta inválida del servidor (ver consola)');
+        return;
+      }
+
       if (!res.ok) {
-        setError(data?.error || 'Error al registrar');
+        setError(data?.error || `Error al registrar (${res.status})`);
         return;
       }
 
       // Registro correcto: redirigir a login
+      console.log('[Register] Éxito:', data);
       router.push('/login');
     } catch (e) {
       console.error(e);

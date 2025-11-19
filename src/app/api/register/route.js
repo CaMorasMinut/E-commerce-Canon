@@ -8,23 +8,37 @@ export async function POST(req) {
     const body = await req.json();
     const { email, password } = body;
 
+    console.log('[api/register] Incoming register request for:', email);
+
     if (!email || !password) {
       return new Response(JSON.stringify({ error: 'Email y password requeridos' }), { status: 400 });
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } });
+    let existing;
+    try {
+      existing = await prisma.user.findUnique({ where: { email } });
+    } catch (dbErr) {
+      console.error('[api/register] Error querying DB for existing user:', dbErr);
+      throw dbErr;
+    }
     if (existing) {
       return new Response(JSON.stringify({ error: 'El usuario ya existe' }), { status: 409 });
     }
 
     const hashed = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
-      data: {
-        email,
-        password: hashed,
-      },
-    });
+    let user;
+    try {
+      user = await prisma.user.create({
+        data: {
+          email,
+          password: hashed,
+        },
+      });
+    } catch (dbErr) {
+      console.error('[api/register] Error creating user in DB:', dbErr);
+      throw dbErr;
+    }
 
     const { password: _p, ...safe } = user;
 
@@ -48,7 +62,8 @@ export async function POST(req) {
       headers: { 'Set-Cookie': cookie, 'Content-Type': 'application/json' },
     });
   } catch (err) {
-    console.error('Register error', err);
-    return new Response(JSON.stringify({ error: 'Error del servidor' }), { status: 500 });
+    console.error('Register error', err && err.stack ? err.stack : err);
+    const message = process.env.NODE_ENV === 'production' ? 'Error del servidor' : (err && err.message ? err.message : String(err));
+    return new Response(JSON.stringify({ error: message }), { status: 500 });
   }
 }
