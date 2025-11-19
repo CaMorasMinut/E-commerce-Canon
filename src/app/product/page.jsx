@@ -1,5 +1,5 @@
 "use client";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { products } from "@/data/Products";
 import { useCart } from "@/context/CartContext";
 
@@ -9,6 +9,7 @@ export default function ProductDetail() {
   const product = products.find((p) => p.id === id);  // ← BUSCAR POR ID
 
   const { addToCart } = useCart();
+  const router = useRouter();
 
   if (!product) {
     return (
@@ -20,6 +21,16 @@ export default function ProductDetail() {
 
   return (
     <main className="min-h-screen bg-gray-50 py-10 px-6 md:px-16">
+      <button
+              onClick={() =>
+                typeof window !== "undefined" && window.history.length > 1
+                  ? router.back()
+                  : router.push("/home")
+              }
+              className="px-4 py-2 mb-4 cursor-pointer rounded-md border border-gray-300 hover:bg-gray-100"
+            >
+              Volver
+            </button>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 bg-white p-8 rounded-2xl shadow-sm">
 
         <div className="flex flex-col items-center">
@@ -51,6 +62,7 @@ export default function ProductDetail() {
           <p className="text-gray-600 mb-6">{product.description}</p>
 
           <div className="flex gap-4 mb-8">
+            
             <button
               className={`px-6 py-2 rounded-md text-white transition ${
                 product.available ? "bg-black hover:bg-gray-800" : "bg-gray-400 cursor-not-allowed"
