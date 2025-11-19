@@ -8,13 +8,35 @@ import { initialValues } from "../initialValues";
 export default function Login() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const { form, handleForm } = useForm(initialValues);
 
-  const handleLogin = () => {
-    // Aquí iría la lógica de login
-    // Por ahora, solo redirigimos a /dashboard (ejemplo)
-    router.push("/dashboard");
+  const handleLogin = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.username, password: form.password }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || 'Usuario o contraseña inválidos');
+        setLoading(false);
+        return;
+      }
+
+      setLoading(false);
+      router.push('/home');
+    } catch (e) {
+      console.error(e);
+      setError('Error de red, inténtalo más tarde');
+      setLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -32,7 +54,7 @@ export default function Login() {
         {/* Columna de la imagen */}
         <div className="hidden md:flex md:w-1/3 bg-gray-200 items-center justify-center">
           <Image
-            src='/bg/bell_adidas.jpg'
+            src='/bg/yam.jpg'
             width={424}
             height={676}
             quality={97}
@@ -105,13 +127,17 @@ export default function Login() {
               <p className="text-sm text-blue-600 mt-1 cursor-pointer hover:underline">
                 ¿Olvidaste tu contraseña?
               </p>
+              {error && (
+                <p className="text-sm text-red-600 mt-2">{error}</p>
+              )}
             </div>
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+              disabled={loading}
+              className={`w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition ${loading ? 'opacity-60 cursor-not-allowed' : ''}`}
             >
-              Ingresar
+              {loading ? 'Ingresando...' : 'Ingresar'}
             </button>
           </form>
 

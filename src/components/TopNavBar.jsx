@@ -14,8 +14,8 @@ export default function Navbar() {
         {/* Logo/Nombre de la Tienda */}
         <div className="flex items-center space-x-3">
           <div className="bg-purple-900 w-6 h-6 rounded-full" />
-          {/* Usamos Link para volver a la página de inicio (/) */}
-          <Link href="/"> 
+          {/* Usamos Link para volver a la página de inicio (/home) */}
+          <Link href="/home"> 
             <h1 className="font-semibold text-lg hover:text-gray-700 transition">E-Com</h1>
           </Link>
         </div>
@@ -29,7 +29,7 @@ export default function Navbar() {
         </div>
 
         {/* Botón de Carrito (Shopping Cart) */}
-        <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-4">
           
           {/* 🎯 Enlace a la página del carrito (/cart) */}
           <Link href="/cart">
@@ -46,18 +46,19 @@ export default function Navbar() {
               <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></span>
             </button>
           </Link>
-          <Link href="/login">
-            <button 
-              className="bg-purple-900 text-white px-4 py-1 rounded-md hover:bg-purple-500 transition"
-              aria-label="Carrito de compras"
-            >
-              {/* Icono de Carrito */}
-              <span className="material-symbols-outlined">
-                person
-              </span>
-
-            </button>
-          </Link>
+          <div className="flex items-center space-x-2">
+            <Link href="/registro" className="text-sm text-gray-700 hover:underline">
+              Registrarse
+            </Link>
+            <Link href="/login">
+              <button 
+                className="bg-purple-900 text-white px-4 py-1 rounded-md hover:bg-purple-500 transition"
+                aria-label="Ir a login"
+              >
+                <span className="material-symbols-outlined">person</span>
+              </button>
+            </Link>
+          </div>
 
         </div>
       </div>

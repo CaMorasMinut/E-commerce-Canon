@@ -17,7 +17,7 @@ export default function Register() {
     // Lógica para login con Google (solo placeholder)
   };
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     // Validar que ambas contraseñas coincidan
     if (form.password !== form.passwordConfirm) {
       setError("Las contraseñas no coinciden");
@@ -25,7 +25,26 @@ export default function Register() {
     }
 
     setError("");
-    router.push("/login");
+
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.username, password: form.password }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data?.error || 'Error al registrar');
+        return;
+      }
+
+      // Registro correcto: redirigir a login
+      router.push('/login');
+    } catch (e) {
+      console.error(e);
+      setError('Error de red, inténtalo más tarde');
+    }
   };
 
   return (
@@ -154,7 +173,7 @@ export default function Register() {
         </div>
         <div className="hidden md:flex md:w-1/3 bg-gray-200 items-center justify-center">
           <Image
-            src='/bg/bell_adidas.jpg'
+            src='/bg/yam.jpg'
             width={424}
             height={676}
             quality={97}
